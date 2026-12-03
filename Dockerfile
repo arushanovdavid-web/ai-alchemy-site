@@ -1,6 +1,5 @@
-FROM python:3.11-slim
-WORKDIR /app
-COPY . .
-RUN pip install --no-cache-dir -r requirements.txt || true
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY html/ /usr/share/nginx/html/
 EXPOSE 8080
-CMD ["python", "app.py"]
+CMD ["nginx", "-g", "daemon off;"]
